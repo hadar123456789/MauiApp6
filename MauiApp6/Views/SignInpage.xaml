@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MauiApp6.Views.SignInpage"
+             Title="SignInpage">
+
+    <ContentPage.Background>
+       <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+            <GradientStop Color="#FFB6C1" Offset="0.0" />
+            <GradientStop Color="#FF69B4" Offset="1.0" />
+        </LinearGradientBrush>  
+    </ContentPage.Background>
+
+    <VerticalStackLayout
+        Spacing="30"
+        Padding="25"
+        VerticalOptions="Center">
+
+        <Border
+            Padding="10"
+            Stroke="#ccc"
+            StrokeShape="RoundRectangle 8"
+            StrokeThickness="1">
+            
+            <Entry
+                FontSize="18"
+                Keyboard="Email"
+                Placeholder="Email"
+                ReturnType="Go"
+                TextColor="Wheat"/>
+            
+        </Border>
+        <Border
+           
+            Stroke="#ccc"
+            StrokeShape="RoundRectangle 8"
+            StrokeThickness="1">
+
+
+
+
+            <Grid
+                  Padding =" 10 "
+                  ColumnDefinitions ="*,Auto"
+                  VerticalOptions ="Center">
+
+                <Entry
+                 x : Name="PasswordEntry"
+                 BackgroundColor ="Transparent"
+                 FontSize ="18"
+                 IsPassword ="True"
+                 Placeholder ="סיסמה"
+                 TextColor ="Wheat"
+                 VerticalOptions ="Center"/>
+
+                <Button
+    x : Name="TogglePassordButton"
+    Margin =" 5,0,0,0 "
+    Padding =" 0"
+    BackgroundColor ="Transparent"
+    FontSize =" 24 "
+    HorizontalOptions ="End"
+    Text ="EYE"
+    TextColor ="White"
+    VerticalOptions ="Center"/>
+
+            </Grid>
+        </ Border >
+        <Button
+CornerRadius =" 8"
+FontSize =" 18 "
+HeightRequest =" 50 "
+IsEnabled ="False"
+Text ="SignIn "
+TextColor ="White" />
+       
+        <<Label
+x : Name="errorLbl"
+FontSize =" 45 "
+HorizontalTextAlignment =" Center "
+IsVisible ="False"
+Text =“ Error "
+TextColor ="Red" />
+
+
+
+    </VerticalStackLayout>
+
+</ContentPage>
