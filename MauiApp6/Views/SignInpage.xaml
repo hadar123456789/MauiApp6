@@ -2,88 +2,146 @@
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="MauiApp6.Views.SignInpage"
-             Title="SignInpage">
+             xmlns:toolkit ="http://schemas.microsoft.com/dotnet/2022/maui/toolkit">
+    <ContentPage.Resources>
+        <Style x:Key="InvalidEntryStyle" TargetType ="Entry">
+            <Setter Property="TextColor" Value="Red"/>
+        </Style>
+        <Style x:Key="ValidEntryStyle" TargetType="Entry">
+            <Setter Property="TextColor" Value="BlueViolet"/>
+        </Style>
+    </ContentPage.Resources>
 
-    <ContentPage.Background>
-       <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
-            <GradientStop Color="#FFB6C1" Offset="0.0" />
-            <GradientStop Color="#FF69B4" Offset="1.0" />
-        </LinearGradientBrush>  
-    </ContentPage.Background>
+    <ScrollView>
+        <Grid RowDefinitions="1.5*,3*,1*">
 
-    <VerticalStackLayout
-        Spacing="30"
-        Padding="25"
-        VerticalOptions="Center">
+            <!--  1. Circular User Avatar  -->
+            <Border
+                Margin="0,0,0,8"
+                HeightRequest="150"
+                HorizontalOptions="Center"
+                Stroke="Yellow"
+                StrokeShape="RoundRectangle 75"
+                StrokeThickness="2"
+                WidthRequest="150">
 
-        <Border
-            Padding="10"
-            Stroke="#ccc"
-            StrokeShape="RoundRectangle 8"
-            StrokeThickness="1">
-            
-            <Entry
-                FontSize="18"
-                Keyboard="Email"
-                Placeholder="Email"
-                ReturnType="Go"
-                TextColor="Wheat"/>
-            
-        </Border>
-        <Border
-           
-            Stroke="#ccc"
-            StrokeShape="RoundRectangle 8"
-            StrokeThickness="1">
+                <ImageButton Aspect="AspectFill" Source="hadar.png" />
+            </Border>
 
+            <VerticalStackLayout
+                Grid.Row="1"
+                Padding="20"
+                Spacing="12"
+                VerticalOptions="Center">
 
+                <!--  2 & 3. First Name & Last Name Side-by-Side  -->
+                <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
+                    <VerticalStackLayout Grid.Column="0" Spacing="4">
+                        <Label
+                            FontAttributes="Bold"
+                            FontSize="12"
+                            Text="First Name"
+                            TextColor="#4B5563" />
+                        <Border Stroke="#D1D5DB" StrokeShape="RoundRectangle 8">
+                            <Entry Placeholder="Moshe" />
+                        </Border>
+                    </VerticalStackLayout>
 
+                    <VerticalStackLayout Grid.Column="1" Spacing="4">
+                        <Label
+                            FontAttributes="Bold"
+                            FontSize="12"
+                            Text="Last Name"
+                            TextColor="#4B5563" />
+                        <Border Stroke="#D1D5DB" StrokeShape="RoundRectangle 8">
+                            <Entry Placeholder="Rabbeinu" />
+                        </Border>
+                    </VerticalStackLayout>
+                </Grid>
 
-            <Grid
-                  Padding =" 10 "
-                  ColumnDefinitions ="*,Auto"
-                  VerticalOptions ="Center">
+                <!--  4. Email  -->
+                <VerticalStackLayout Spacing="4">
+                    <Label
+                        FontAttributes="Bold"
+                        FontSize="12"
+                        Text="Email"
+                        TextColor="#4B5563" />
+                    <Border Stroke="#D1D5DB" StrokeShape="RoundRectangle 8">
+                        <Entry Keyboard="Email" Placeholder="admin@israel.co.il">
+                            <Entry.Behaviors>
+                                <toolkit:EmailValidationBehavior
+                                 InvalidStyle ="{StaticResource InvalidEntryStyle}"
+                                 ValidStyle ="{StaticResource ValidEntryStyle}"
+                                 Flags ="ValidateOnValueChanged"/>
 
-                <Entry
-                 x : Name="PasswordEntry"
-                 BackgroundColor ="Transparent"
-                 FontSize ="18"
-                 IsPassword ="True"
-                 Placeholder ="סיסמה"
-                 TextColor ="Wheat"
-                 VerticalOptions ="Center"/>
+                            </Entry.Behaviors>
+                        </Entry>
+                    </Border>
+                </VerticalStackLayout>
 
+                <!--  5. Password  -->
+                <VerticalStackLayout Spacing="4">
+                    <Label
+                        FontAttributes="Bold"
+                        FontSize="12"
+                        Text="Password"
+                        TextColor="#4B5563" />
+                    <Border Stroke="#D1D5DB" StrokeShape="RoundRectangle 8">
+                        <Entry IsPassword="True" Placeholder="••••••••" />
+                    </Border>
+                </VerticalStackLayout>
+
+                <!--  6. Mobile  -->
+                <VerticalStackLayout Spacing="4">
+                    <Label
+                        FontAttributes="Bold"
+                        FontSize="12"
+                        Text="Mobile Number"
+                        TextColor="#4B5563" />
+                    <Border Stroke="#D1D5DB" StrokeShape="RoundRectangle 8">
+                        <Entry Keyboard="Telephone" Placeholder="0525550123" />
+                    </Border>
+                </VerticalStackLayout>
+
+                <!--  10. SignUp Error Message  -->
+                <Label
+                    x:Name="ErrorLabel"
+                    FontAttributes="Bold"
+                    FontSize="13"
+                    IsVisible="true"
+                    Text="Error: This email is already registered."
+                    TextColor="#DC2626" />
+
+                <!--  7. SignUp Button  -->
                 <Button
-    x : Name="TogglePassordButton"
-    Margin =" 5,0,0,0 "
-    Padding =" 0"
-    BackgroundColor ="Transparent"
-    FontSize =" 24 "
-    HorizontalOptions ="End"
-    Text ="EYE"
-    TextColor ="White"
-    VerticalOptions ="Center"/>
+                    Margin="0,8,0,0"
+                    CornerRadius="8"
+                    FontAttributes="Bold"
+                    HeightRequest="48"
+                    IsEnabled="False"
+                    Text="Sign Up"
+                    TextColor="White" />
 
-            </Grid>
-        </ Border >
-        <Button
-CornerRadius =" 8"
-FontSize =" 18 "
-HeightRequest =" 50 "
-IsEnabled ="False"
-Text ="SignIn "
-TextColor ="White" />
-       
-        <<Label
-x : Name="errorLbl"
-FontSize =" 45 "
-HorizontalTextAlignment =" Center "
-IsVisible ="False"
-Text =“ Error "
-TextColor ="Red" />
+                <!--  8 & 9. Have an account? + SignIn  -->
+                <HorizontalStackLayout
+                    Margin="0,4,0,0"
+                    HorizontalOptions="Center"
+                    Spacing="5">
+                    <Label
+                        FontSize="14"
+                        Text="Have an account?"
+                        VerticalOptions="Center" />
+                    <Button
+                        Padding="0"
+                        BackgroundColor="Transparent"
+                        FontAttributes="Bold"
+                        FontSize="14"
+                        HeightRequest="30"
+                        Text="Sign In"
+                        TextColor="#10B981" />
+                </HorizontalStackLayout>
 
-
-
-    </VerticalStackLayout>
-
-</ContentPage>
+            </VerticalStackLayout>
+        </Grid>
+    </ScrollView>
+</ContentPage> 
